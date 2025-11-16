@@ -1,0 +1,57 @@
+/*******************************************************************************
+ * 🏍️ ESTRUCTURA DE ARCHIVOS: SISTEMA E-COMMERCE MUNDOMOTO *
+ * *
+ * Descripción: Guía de archivos PHP, su ubicación y su función dentro del    *
+ * sistema de Cliente (Público) y Administración (Privado).                   *
+ *******************************************************************************/
+
+|--- [RAÍZ DEL PROYECTO]
+|
+|   |--- index.php             # PÁGINA PRINCIPAL / CATÁLOGO de productos con buscador.
+|   |--- login.php             # Formulario de INICIO DE SESIÓN (Cliente y Admin).
+|   |--- register.php          # Formulario de REGISTRO de nuevos clientes.
+|   |--- logout.php            # Cierra la sesión activa.
+|   |
+|   |--- carrito.php           # VISTA DEL CARRITO DE COMPRAS. Muestra los ítems de la sesión.
+|   |--- carrito_logic.php     # LÓGICA del carrito (añadir, remover, actualizar cantidad en $_SESSION).
+|   |--- checkout.php          # VISTA DE CHECKOUT. Confirma dirección y total antes de pagar.
+|   |--- checkout_process.php  # PROCESA EL PAGO. Crea la orden, inserta detalles y descuenta el stock (transaccional).
+|   |
+|   |--- mis_ordenes.php       # HISTORIAL DE COMPRAS del cliente logueado (listado de órdenes).
+|   |--- order_detail.php      # DETALLE DE ORDEN. Muestra los productos y el estado de una orden específica.
+|   |
+|   |--- /includes/            # ARCHIVOS COMPARTIDOS DE CONFIGURACIÓN Y VISTAS BASE
+|       |--- db_config.php     # Conexión a la base de datos (PDO). CRUCIAL.
+|       |--- header.php        # Encabezado del lado del cliente (Navegación, buscador, contador de carrito).
+|       |--- footer.php        # Pie de página del lado del cliente.
+|       |--- admin_header.php  # Encabezado y Barra Lateral del panel de administración.
+|   |--- /assets/
+|       |--- /img/
+|           |--- /products/    # **[REQUIERE PERMISOS DE ESCRITURA]** Almacena las imágenes subidas de productos.
+|
+|   |--- /admin/               # MÓDULO DE ADMINISTRACIÓN (Acceso restringido)
+|       |--- dashboard.php         # Dashboard principal con métricas clave (Ganancias, Inventario) y gráficos.
+|       |--- security_check.php    # ARCHIVO DE SEGURIDAD. Verifica si el usuario es 'admin' y está logueado.
+|       |
+|       |--- order_management.php  # GESTIÓN DE ÓRDENES. Lista órdenes y permite actualizar el estado.
+|       |
+|       |--- product_list.php      # Listado de productos (CRUD).
+|       |--- product_form.php      # Formulario para CREAR/EDITAR productos.
+|       |--- product_logic.php     # LÓGICA CRUD para productos, incluyendo manejo de subida de imágenes.
+|       |
+|       |--- category_list.php     # CRUD de Categorías (permite crear, editar, eliminar).
+|       |
+|       
+
+/*******************************************************************************
+ * 📌 RESUMEN DE FLUJOS CLAVE                                     *
+ *******************************************************************************/
+
+1. **FLUJO DE COMPRA:**
+   - `index.php` (seleccionar producto) -> `carrito_logic.php?action=add` (guarda en sesión) -> `carrito.php` (revisar) -> **(Requiere Login)** -> `checkout.php` (confirmar datos) -> `checkout_process.php` (finaliza).
+
+2. **FLUJO DE ADMIN (PRODUCTO):**
+   - `admin/dashboard.php` -> `admin/product_list.php` -> `admin/product_form.php` (datos e imagen) -> `admin/product_logic.php` (guarda en DB y sube imagen).
+
+3. **FLUJO DE ADMIN (ÓRDENES):**
+   - `admin/order_management.php` (lista y permite cambiar estado) -> `order_detail.php` (para ver el contenido de la orden).

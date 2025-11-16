@@ -1,0 +1,109 @@
+/* admin.css */
+
+/* Estilos de la cabecera del Admin */
+.admin-header {
+    background-color: var(--ml-dark-blue); /* Azul oscuro para distinguirlo */
+    color: white;
+    padding: 10px 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.admin-nav-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.admin-logo a {
+    color: white;
+    font-size: 1.5em;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.admin-nav a {
+    color: #a0c3ff; /* Un azul más claro */
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 16px;
+}
+
+.admin-nav a:hover {
+    color: white;
+}
+
+.admin-user-info span {
+    margin-right: 10px;
+}
+
+/* Contenido Principal */
+.admin-main-content {
+    padding: 20px;
+}
+
+.page-header {
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+/* Grid de Estadísticas */
+.admin-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    border-left: 5px solid var(--ml-blue); /* Barra de color para destacar */
+}
+
+.stat-card h2 {
+    font-size: 1em;
+    color: #555;
+    margin-top: 0;
+}
+
+.stat-card p {
+    font-size: 2em;
+    font-weight: bold;
+    color: var(--ml-dark-blue);
+}
+
+/* Enlaces Rápidos */
+.admin-quick-links a {
+    margin-right: 10px;
+}
+
+/* Estilos mejorados para todas las tablas de datos del admin */
+.data-table {
+    width: 100%;
+    border-collapse: separate; /* Permite border-spacing para el espacio entre filas */
+    border-spacing: 0 8px;    /* 8px de espacio vertical entre filas */
+}
+
+/* Estilo para las celdas dentro de la tabla */
+.data-table th, 
+.data-table td {
+    padding: 12px 15px; /* Más padding horizontal y vertical */
+    text-align: left;
+}
+
+/* Estilo para filas individuales (para que se vean como bloques separados) */
+.data-table tbody tr {
+    background-color: white;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1); /* Sombra suave para separar */
+    border-radius: 6px; /* Bordes redondeados para el efecto de tarjeta */
+}
+
+/* Encabezados */
+.data-table thead th {
+    background-color: transparent !important; /* Quitar el fondo del encabezado */
+    font-weight: bold;
+    border-bottom: 2px solid #ccc; /* Separador claro para el encabezado */
+}
